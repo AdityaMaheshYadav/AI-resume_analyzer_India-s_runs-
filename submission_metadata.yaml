@@ -1,0 +1,77 @@
+# Redrob Hackathon — Submission Metadata
+# Filled from submission_metadata_template.yaml
+
+# ============================================================================
+# Team identity
+# ============================================================================
+team_name: "YOUR-TEAM-NAME"  # TODO: Update with your team name
+
+primary_contact:
+  name: "Harshwardhan Sharma"  # TODO: Update
+  email: "your-email@example.com"  # TODO: Update
+  phone: "+91-XXXXXXXXXX"  # TODO: Update
+
+team_members:
+  - name: "Harshwardhan Sharma"  # TODO: Update
+    email: "your-email@example.com"  # TODO: Update
+    role: "Team Lead"
+
+# ============================================================================
+# Code and reproducibility
+# ============================================================================
+github_repo: "https://github.com/Harshwardhans-hub/INDIA-RUNS-ML-TEST-PROJECT-TRACK-DATA.git"
+
+sandbox_link: "https://huggingface.co/spaces/YOUR_USERNAME/redrob-ranker"  # TODO: Update
+
+reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./submission.csv"
+
+# ============================================================================
+# Compute environment
+# ============================================================================
+compute:
+  platform: "Windows PC"  # TODO: Update with your actual machine
+  cpu_cores: 8
+  ram_gb: 16
+  python_version: "3.14"
+  os: "Windows"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: false
+  pre_computation_time_minutes: 0
+
+# ============================================================================
+# AI tools declaration
+# ============================================================================
+ai_tools_used:
+  - "Claude"
+  - "GitHub Copilot"
+
+ai_usage_summary: |
+  Used Claude for architecture discussion, code review, and documentation.
+  Used Copilot for code autocomplete during development.
+  No candidate data was processed through any external LLM.
+  All ranking logic runs locally without network access.
+
+# ============================================================================
+# Approach summary
+# ============================================================================
+methodology_summary: |
+  Multi-component scoring engine with 6 weighted dimensions: skill matching
+  (35%, fuzzy + semantic + trust-weighted), career trajectory analysis (25%,
+  title relevance + AI work in descriptions + consulting penalty),
+  behavioral signals (20%, 23-signal composite of availability/engagement/
+  credibility), experience fit (10%, 5-9yr sweet spot), education (5%),
+  and extras (5%, location + certs). Anti-gaming: skill trust scoring
+  penalizes keyword stuffing (expert + 0 endorsements + 0 duration),
+  7-check honeypot detector catches impossible profiles. Runtime: ~60-90s
+  for 100K candidates on CPU, no GPU/network needed.
+
+# ============================================================================
+# Declarations
+# ============================================================================
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true
