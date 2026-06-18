@@ -197,9 +197,9 @@ def main():
     print(f"\nTotal time: {elapsed:.1f}s")
 
     if elapsed > 300:
-        print("⚠️  WARNING: Exceeded 5-minute compute budget!")
+        print("[WARNING] Exceeded 5-minute compute budget!")
     else:
-        print(f"✅ Within compute budget ({elapsed:.1f}s / 300s)")
+        print(f"[OK] Within compute budget ({elapsed:.1f}s / 300s)")
 
 
 if __name__ == "__main__":
